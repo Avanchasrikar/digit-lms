@@ -14,7 +14,7 @@ export async function DELETE(
   const { id } = await context.params;
   const material = await prisma.material.findUnique({
     where: { id },
-    select: { id: true, courseId: true, type: true, url: true, title: true },
+    select: { id: true, courseId: true, type: true, url: true, storageKey: true, title: true },
   });
   if (!material) {
     return NextResponse.json({ error: "Material not found." }, { status: 404 });
@@ -24,8 +24,8 @@ export async function DELETE(
     return NextResponse.json({ error: "Access denied to this course material." }, { status: 403 });
   }
 
-  if (material.type === "PDF" && material.url) {
-    await deleteBlobSafe(material.url);
+  if (material.type === "PDF" && (material.storageKey || material.url)) {
+    await deleteBlobSafe(material.storageKey || material.url);
   }
 
   await prisma.material.delete({ where: { id: material.id } });

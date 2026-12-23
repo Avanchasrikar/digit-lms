@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { requireApiRole, assertStudentEnrolled } from "@/lib/guards";
+import { getAuthorizedMaterialFileUrl } from "@/lib/storage";
 
 export async function GET(
   _request: Request,
@@ -45,5 +46,14 @@ export async function GET(
     return NextResponse.json({ error: "Course not found." }, { status: 404 });
   }
 
-  return NextResponse.json({ course });
+  return NextResponse.json({
+    course: {
+      ...course,
+      materials: course.materials.map((m) => ({
+        ...m,
+        // Never leak raw private Blob URLs to students; route through auth-checked endpoint
+        url: m.type === "PDF" ? getAuthorizedMaterialFileUrl(m.id) : m.url,
+      })),
+    },
+  });
 }

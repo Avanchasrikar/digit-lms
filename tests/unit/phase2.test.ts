@@ -2,7 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { parseCsv, escapeCsvCell, buildCsv } from "../../src/lib/csv";
 import { generateTempPassword } from "../../src/lib/password-gen";
-import { hasPdfMagicBytes, sanitizeFilename } from "../../src/lib/storage";
+import {
+  hasPdfMagicBytes,
+  sanitizeFilename,
+  MAX_PDF_SIZE_BYTES,
+  getAuthorizedMaterialFileUrl,
+} from "../../src/lib/storage";
 import {
   createVideoMaterialSchema,
   getVideoEmbedUrl,
@@ -44,6 +49,8 @@ test("hasPdfMagicBytes rejects disguised files and accepts real PDF header", () 
   assert.equal(hasPdfMagicBytes(Buffer.from("PK\x03\x04zip")), false);
   assert.equal(hasPdfMagicBytes(Buffer.from("tiny")), false);
   assert.equal(sanitizeFilename("../../evil file?.pdf"), ".._.._evil_file_.pdf");
+  assert.equal(MAX_PDF_SIZE_BYTES, 4 * 1024 * 1024);
+  assert.equal(getAuthorizedMaterialFileUrl("mat_abc"), "/api/materials/mat_abc/file");
 });
 
 test("video link validation rejects javascript: URLs and extracts safe embeds", () => {

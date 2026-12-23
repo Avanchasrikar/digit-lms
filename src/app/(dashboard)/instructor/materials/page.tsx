@@ -131,6 +131,9 @@ export default function InstructorMaterialsPage() {
       let res: Response;
       if (mode === "PDF") {
         if (!pdfFile) throw new Error("Please select a PDF file.");
+        if (pdfFile.size > 4 * 1024 * 1024) {
+          throw new Error("PDF file must be 4 MB or smaller.");
+        }
         const fd = new FormData();
         fd.append("file", pdfFile);
         fd.append("title", title);
@@ -232,10 +235,11 @@ export default function InstructorMaterialsPage() {
         <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
           <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" />
           <div>
-            <p className="font-semibold">Vercel Blob token not configured yet</p>
+            <p className="font-semibold">Private Vercel Blob store not connected yet</p>
             <p className="mt-0.5 text-xs">
-              Notes and video links work right away. To enable PDF uploads, connect a Vercel
-              Blob store and add <code>BLOB_READ_WRITE_TOKEN</code> to your environment variables.
+              Notes and video links work right away. To enable private PDF uploads (max 4 MB),
+              create a <strong>Private</strong> Vercel Blob store, connect it to your project, and
+              add <code>BLOB_READ_WRITE_TOKEN</code> to your local <code>.env.local</code>.
             </p>
           </div>
         </div>
@@ -355,7 +359,7 @@ export default function InstructorMaterialsPage() {
                 {mode === "PDF" && (
                   <div>
                     <label className="mb-1 block text-xs font-medium text-[#0F2740]">
-                      PDF File (max 10 MB)
+                      PDF File (max 4 MB, stored privately)
                     </label>
                     <input
                       required

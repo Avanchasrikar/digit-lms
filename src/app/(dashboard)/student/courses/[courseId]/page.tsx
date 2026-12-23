@@ -4,6 +4,7 @@ import { ArrowLeft, FileText, Video, StickyNote, ExternalLink } from "lucide-rea
 import { prisma } from "@/lib/db";
 import { getSessionUser, assertStudentEnrolled } from "@/lib/guards";
 import { getVideoEmbedUrl } from "@/lib/validation/materials";
+import { getAuthorizedMaterialFileUrl } from "@/lib/storage";
 import { Card, Badge } from "@/components/ui/Card";
 
 export const dynamic = "force-dynamic";
@@ -90,7 +91,7 @@ export default async function StudentCourseDetailPage({
                   </div>
                   {m.url && (
                     <a
-                      href={m.url}
+                      href={m.type === "PDF" ? getAuthorizedMaterialFileUrl(m.id) : m.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex w-fit items-center gap-1.5 rounded-lg bg-[#0B6FA4] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#095B87]"

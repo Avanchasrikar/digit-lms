@@ -7,6 +7,7 @@ import {
   isBlobConfigured,
   uploadPdfToBlob,
   extractPdfTextSafe,
+  getAuthorizedMaterialFileUrl,
 } from "@/lib/storage";
 import {
   createNotesMaterialSchema,
@@ -46,10 +47,20 @@ export async function GET(
   return NextResponse.json({
     course,
     materials: materials.map((m) => ({
-      ...m,
+      id: m.id,
+      title: m.title,
+      type: m.type,
+      description: m.description,
+      // Never expose raw private Blob URLs or storage keys to the browser
+      url: m.type === "PDF" ? getAuthorizedMaterialFileUrl(m.id) : m.url,
+      fileSizeBytes: m.fileSizeBytes,
+      createdAt: m.createdAt,
+      topic: m.topic,
+      uploadedBy: m.uploadedBy,
       hasExtractedText: Boolean(m.textContent && m.textContent.trim().length > 0),
     })),
     blobConfigured: isBlobConfigured(),
+    maxPdfSizeBytes: MAX_PDF_SIZE_BYTES,
   });
 }
 
@@ -97,7 +108,7 @@ export async function POST(
     }
     if (file.size === 0 || file.size > MAX_PDF_SIZE_BYTES) {
       return NextResponse.json(
-        { error: "PDF file must be between 1 byte and 10 MB." },
+        { error: "PDF file must be between 1 byte and 4 MB." },
         { status: 400 }
       );
     }
@@ -162,7 +173,19 @@ export async function POST(
       });
 
       return NextResponse.json(
-        { material: { ...material, hasExtractedText: Boolean(extractedText) } },
+        {
+          material: {
+            id: material.id,
+            title: material.title,
+            type: material.type,
+            description: material.description,
+            url: getAuthorizedMaterialFileUrl(material.id),
+            fileSizeBytes: material.fileSizeBytes,
+            createdAt: material.createdAt,
+            topic: material.topic,
+            hasExtractedText: Boolean(extractedText),
+          },
+        },
         { status: 201 }
       );
     } catch (err) {

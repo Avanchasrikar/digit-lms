@@ -1,10 +1,11 @@
-import { put, del } from "@vercel/blob";
+import { put, get, del, type GetBlobResult } from "@vercel/blob";
 import { extractText, getDocumentProxy } from "unpdf";
 
-export const MAX_PDF_SIZE_BYTES = 10 * 1024 * 1024; // 10 MB
+// Capped at 4 MB so multipart uploads stay safely below Vercel's ~4.5 MB function body limit
+export const MAX_PDF_SIZE_BYTES = 4 * 1024 * 1024; // 4 MB
 
 export function isBlobConfigured(): boolean {
-  return Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+  return Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 }
 
 /**
@@ -28,6 +29,10 @@ export function sanitizeFilename(name: string): string {
     .slice(0, 80);
 }
 
+/**
+ * Uploads a validated PDF to PRIVATE Vercel Blob storage.
+ * Raw blob URLs are never exposed to clients; files are served only via /api/materials/[id]/file.
+ */
 export async function uploadPdfToBlob(params: {
   courseId: string;
   filename: string;
@@ -39,17 +44,31 @@ export async function uploadPdfToBlob(params: {
   const safeName = sanitizeFilename(params.filename || "material.pdf");
   const storageKey = `courses/${params.courseId}/${Date.now()}-${safeName}`;
   const blob = await put(storageKey, params.data, {
-    access: "public",
+    access: "private",
     contentType: "application/pdf",
     addRandomSuffix: true,
   });
   return { url: blob.url, storageKey: blob.pathname };
 }
 
-export async function deleteBlobSafe(url: string | null | undefined): Promise<void> {
-  if (!url || !isBlobConfigured()) return;
+/**
+ * Streams a private PDF blob using @vercel/blob get({ access: "private" }).
+ */
+export async function getPrivatePdfFromBlob(
+  storageKeyOrUrl: string
+): Promise<GetBlobResult | null> {
+  if (!isBlobConfigured()) {
+    throw new Error("BLOB_NOT_CONFIGURED");
+  }
+  return get(storageKeyOrUrl, { access: "private" });
+}
+
+export async function deleteBlobSafe(
+  storageKeyOrUrl: string | null | undefined
+): Promise<void> {
+  if (!storageKeyOrUrl || !isBlobConfigured()) return;
   try {
-    await del(url);
+    await del(storageKeyOrUrl);
   } catch (err) {
     console.warn("[storage] Failed to delete blob:", err);
   }
@@ -75,4 +94,8 @@ export async function extractPdfTextSafe(buffer: Buffer): Promise<string | null>
     console.warn("[storage] PDF text extraction warning:", err);
     return null;
   }
+}
+
+export function getAuthorizedMaterialFileUrl(materialId: string): string {
+  return `/api/materials/${materialId}/file`;
 }

@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-blue: #29abe2;
+  --color-brand-button: #0b6fa4;
+  --color-brand-button-hover: #095b87;
+  --color-brand-orange: #f7941d;
+  --color-brand-navy: #0f2740;
+  --color-brand-navy-light: #193859;
+  --color-page-bg: #f5f8fb;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-poppins), var(--font-inter), system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background-color: #f5f8fb;
+  color: #0f2740;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-poppins), var(--font-inter), system-ui, sans-serif;
+}
+
+.card-surface {
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 39, 64, 0.08);
+  box-shadow: 0 2px 12px rgba(15, 39, 64, 0.05);
+}
+
+.card-surface-hover {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.card-surface-hover:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(15, 39, 64, 0.09);
+  border-color: rgba(41, 171, 226, 0.35);
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeSlideIn 280ms ease-out both;
+}
+
+/* Visible accessible keyboard focus ring */
+:focus-visible {
+  outline: 2px solid #29abe2;
+  outline-offset: 2px;
+}

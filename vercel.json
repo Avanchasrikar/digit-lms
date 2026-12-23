@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/finalize-attempts",
+      "schedule": "*/5 * * * *"
+    }
+  ]
+}

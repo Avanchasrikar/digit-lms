@@ -48,9 +48,10 @@ Update `.env.local` with:
 - `NEXT_PUBLIC_ENABLE_DEMO_LOGIN="true"` (set to `"false"` to hide quick demo buttons)
 
 ### 3. Push Database Schema & Seed Demo Data
+The `npm run db:*` scripts and `prisma/seed.ts` automatically load `.env.local`:
 ```bash
-npx prisma generate
-npx prisma db push
+npm run db:generate
+npm run db:push
 npm run db:seed
 ```
 
@@ -102,11 +103,11 @@ npm run build         # Prisma generate + production Next.js build
 
 ---
 
-## First Deployment Checklist (Vercel + Neon)
-1. Push repository to GitHub (confirm `.env.local` is ignored by `.gitignore`).
-2. Import repository into **Vercel**.
-3. Add environment variables from `.env.example` in Vercel Project Settings (`DATABASE_URL`, `DIRECT_URL`, `JWT_SECRET`, `NEXT_PUBLIC_ENABLE_DEMO_LOGIN`).
-4. Run `npx prisma db push` and `npm run db:seed` against your Neon database.
+## First Deployment Checklist (Vercel `sin1` + Neon)
+1. Confirm `.env.local` is not tracked (`git status` and `git ls-files | grep .env` should show only `.env.example`).
+2. Create a **private** repository on GitHub and push `main`.
+3. Import the private repository into **Vercel**. Serverless functions are configured to deploy to Singapore (`sin1`) via `vercel.json`.
+4. Add environment variables from `.env.example` in Vercel Project Settings (`DATABASE_URL`, `DIRECT_URL`, `JWT_SECRET`, `NEXT_PUBLIC_ENABLE_DEMO_LOGIN`).
 5. Deploy and verify `GET /api/health` returns `{"status":"ok","database":"connected"}`.
 
 ---

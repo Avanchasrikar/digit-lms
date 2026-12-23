@@ -1,3 +1,8 @@
+import { config } from "dotenv";
+// Load .env.local first (without overriding real shell/CI env vars), then fall back to .env
+config({ path: ".env.local", override: false });
+config({ override: false });
+
 import { PrismaClient, Role, Difficulty } from "@prisma/client";
 import bcrypt from "bcryptjs";
 

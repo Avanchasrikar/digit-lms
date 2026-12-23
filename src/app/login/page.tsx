@@ -81,13 +81,8 @@ export default function LoginPage() {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 flex items-center gap-2.5">
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#29ABE2] font-heading text-base font-bold text-[#0F2740]">
-            D
-          </span>
-          <span className="font-heading text-lg font-semibold tracking-wide">
-            DIGIT innovations
-          </span>
+        <div className="relative z-10 inline-flex w-fit items-center rounded-xl bg-white/95 px-4 py-2.5 shadow-sm">
+          <BrandLogo height={36} />
         </div>
 
         <div className="relative z-10 max-w-xl space-y-5">
@@ -104,11 +99,7 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <div className="relative z-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/15 pt-6 text-sm">
-          <div>
-            <p className="font-heading text-xl font-bold text-[#29ABE2]">700+</p>
-            <p className="text-xs text-sky-100/80">Concurrent exam ready</p>
-          </div>
+        <div className="relative z-10 grid max-w-md grid-cols-2 gap-6 border-t border-white/15 pt-6 text-sm">
           <div>
             <p className="font-heading text-xl font-bold text-[#29ABE2]">AI-First</p>
             <p className="text-xs text-sky-100/80">Instructor-reviewed drafts</p>
@@ -235,13 +226,6 @@ export default function LoginPage() {
                   </Button>
                 ))}
               </div>
-              <p className="text-[11px] text-slate-500">
-                Uses seeded demo accounts via server-side auth. Disable by setting{" "}
-                <code className="rounded bg-slate-100 px-1 py-0.5">
-                  NEXT_PUBLIC_ENABLE_DEMO_LOGIN=false
-                </code>
-                .
-              </p>
             </div>
           )}
         </div>

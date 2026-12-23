@@ -1,9 +1,12 @@
+@'
 {
   "regions": ["sin1"],
   "crons": [
     {
       "path": "/api/cron/finalize-attempts",
-      "schedule": ""0 0 * * *""
+      "schedule": "0 0 * * *"
     }
   ]
 }
+'@ | Set-Content vercel.json -Encoding ascii
+node -e "JSON.parse(require('fs').readFileSync('vercel.json','utf8')); console.log('VALID')"

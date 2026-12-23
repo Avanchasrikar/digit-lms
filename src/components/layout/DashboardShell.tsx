@@ -35,21 +35,21 @@ interface NavItem {
 const NAV_BY_ROLE: Record<Role, NavItem[]> = {
   ADMIN: [
     { label: "Overview", href: "/admin", icon: LayoutDashboard },
-    { label: "Users & CSV", href: "/admin/users", icon: Users, phaseBadge: "P2" },
-    { label: "Courses", href: "/admin/courses", icon: BookOpen, phaseBadge: "P2" },
-    { label: "Reports", href: "/admin/reports", icon: FileSpreadsheet, phaseBadge: "P2" },
-    { label: "Activity Log", href: "/admin/activity", icon: Activity, phaseBadge: "P2" },
+    { label: "Users & CSV", href: "/admin/users", icon: Users },
+    { label: "Courses", href: "/admin/courses", icon: BookOpen },
+    { label: "Reports", href: "/admin/reports", icon: FileSpreadsheet },
+    { label: "Activity Log", href: "/admin/activity", icon: Activity },
   ],
   INSTRUCTOR: [
     { label: "Overview", href: "/instructor", icon: LayoutDashboard },
-    { label: "Materials", href: "/instructor/materials", icon: BookOpen, phaseBadge: "P2" },
+    { label: "Materials", href: "/instructor/materials", icon: BookOpen },
     { label: "AI Question Studio", href: "/instructor/ai-studio", icon: Sparkles, phaseBadge: "P3" },
     { label: "Question Bank", href: "/instructor/questions", icon: FileQuestion, phaseBadge: "P3" },
     { label: "Assessments", href: "/instructor/assessments", icon: ClipboardCheck, phaseBadge: "P4" },
   ],
   STUDENT: [
     { label: "Dashboard", href: "/student", icon: LayoutDashboard },
-    { label: "My Courses", href: "/student/courses", icon: BookOpen, phaseBadge: "P2" },
+    { label: "My Courses", href: "/student/courses", icon: BookOpen },
     { label: "Results", href: "/student/results", icon: ClipboardCheck, phaseBadge: "P4" },
     { label: "AI Debug Round", href: "/student/debug", icon: Bug, phaseBadge: "P6" },
     { label: "Resume Guidance", href: "/student/resume", icon: FileText, phaseBadge: "P6" },

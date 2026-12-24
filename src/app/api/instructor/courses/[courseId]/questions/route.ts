@@ -136,3 +136,30 @@ export async function POST(
 
   return NextResponse.json({ question: created }, { status: 201 });
 }
+
+/** Clears this course's draft and rejected questions. Questions used in a test are kept. */
+export async function DELETE(
+  request: Request,
+  context: { params: Promise<{ courseId: string }> }
+) {
+  const { user, error } = await requireApiRole(["INSTRUCTOR"]);
+  if (error || !user) return error;
+
+  const { courseId } = await context.params;
+  if (!(await assertInstructorOwnsCourse(user.id, courseId))) {
+    return NextResponse.json({ error: "Access denied to this course." }, { status: 403 });
+  }
+
+  const { count } = await prisma.question.deleteMany({
+    where: { courseId, status: { in: ["DRAFT", "REJECTED"] }, assessmentQuestions: { none: {} } },
+  });
+  await logAudit({
+    actorId: user.id,
+    action: "QUESTION_DELETED",
+    entityType: "COURSE",
+    entityId: courseId,
+    metadata: { courseId, count },
+    ipAddress: getClientIp(request),
+  });
+  return NextResponse.json({ count });
+}

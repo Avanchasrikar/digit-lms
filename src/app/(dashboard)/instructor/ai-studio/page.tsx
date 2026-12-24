@@ -197,6 +197,14 @@ export default function AiStudioPage() {
             </select>
           </div>
 
+          <Button size="sm" variant="outline" disabled={busy || !courseId}
+            onClick={() =>
+              window.confirm("Permanently delete all draft and rejected questions in this course? Approved questions are kept.") &&
+              run(() => api(`/api/instructor/courses/${courseId}/questions`, "DELETE"), "Draft and rejected questions cleared.")
+            }>
+            Clear drafts and rejected
+          </Button>
+
           {draft && (
             <Card className="space-y-2">
               <h2 className="font-semibold">{draft.id ? "Edit question" : "New question"}</h2>
@@ -266,6 +274,13 @@ export default function AiStudioPage() {
                 <Button size="sm" variant="ghost" disabled={busy}
                   onClick={() => run(() => api(`/api/instructor/questions/${q.id}/regenerate`, "POST"), "New draft generated.")}>
                   Regenerate
+                </Button>
+                <Button size="sm" variant="ghost" className="text-red-700" disabled={busy}
+                  onClick={() =>
+                    window.confirm("Permanently delete this question?") &&
+                    run(() => api(`/api/instructor/questions/${q.id}`, "DELETE"), "Question deleted.")
+                  }>
+                  Delete
                 </Button>
               </div>
             </Card>

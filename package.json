@@ -12,6 +12,7 @@
     "db:generate": "dotenv -e .env.local -- prisma generate",
     "db:push": "dotenv -e .env.local -- prisma db push",
     "db:migrate": "dotenv -e .env.local -- prisma migrate dev",
+    "db:seed:demo": "dotenv -e .env.local -- tsx prisma/seed-demo.ts",
     "db:seed": "dotenv -e .env.local -- tsx prisma/seed.ts",
     "test:unit": "tsx --test tests/unit/*.test.ts"
   },

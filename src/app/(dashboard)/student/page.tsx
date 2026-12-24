@@ -3,6 +3,7 @@ import { Flame, BookOpen, CalendarCheck, Target } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { getSessionUser } from "@/lib/guards";
 import { Card, Badge } from "@/components/ui/Card";
+import { StudentInsights } from "@/components/insights/StudentInsights";
 
 export const dynamic = "force-dynamic";
 
@@ -183,6 +184,7 @@ export default async function StudentDashboardPage() {
           </div>
         </Card>
       </div>
+      <StudentInsights studentId={user.id} />
     </div>
   );
 }

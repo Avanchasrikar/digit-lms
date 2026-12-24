@@ -3,10 +3,16 @@ import { BookOpen, Users, FileQuestion, ClipboardCheck } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { getSessionUser } from "@/lib/guards";
 import { Card, Badge } from "@/components/ui/Card";
+import { InstructorInsights } from "@/components/insights/InstructorInsights";
 
 export const dynamic = "force-dynamic";
 
-export default async function InstructorDashboardPage() {
+export default async function InstructorDashboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string; course?: string; level?: string }>;
+}) {
+  const filters = await searchParams;
   const user = await getSessionUser();
   if (!user || user.role !== "INSTRUCTOR") redirect("/login");
 
@@ -113,6 +119,7 @@ export default async function InstructorDashboardPage() {
           </div>
         )}
       </Card>
+      <InstructorInsights instructorId={user.id} filters={filters} />
     </div>
   );
 }

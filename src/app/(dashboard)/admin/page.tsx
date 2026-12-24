@@ -16,6 +16,7 @@ export default async function AdminDashboardPage() {
     courseCount,
     enrollmentCount,
     recentLogs,
+    results,
   ] = await Promise.all([
     prisma.user.count({ where: { role: "STUDENT", isActive: true } }),
     prisma.user.count({ where: { role: "INSTRUCTOR", isActive: true } }),
@@ -26,6 +27,11 @@ export default async function AdminDashboardPage() {
       take: 6,
       include: { actor: { select: { name: true, role: true } } },
     }),
+    prisma.attempt.aggregate({
+      where: { status: { not: "IN_PROGRESS" } },
+      _avg: { percentage: true },
+      _count: true,
+    }),
   ]);
 
   const stats = [
@@ -33,6 +39,8 @@ export default async function AdminDashboardPage() {
     { label: "Active Instructors", value: instructorCount, icon: Users, accent: "text-[#0F2740] bg-slate-100" },
     { label: "Active Courses", value: courseCount, icon: BookOpen, accent: "text-[#0B6FA4] bg-sky-50" },
     { label: "Total Enrolments", value: enrollmentCount, icon: ShieldCheck, accent: "text-amber-800 bg-amber-50" },
+    { label: "Completed Tests", value: results._count, icon: Activity, accent: "text-[#0F2740] bg-slate-100" },
+    { label: "Average Score %", value: Math.round(results._avg.percentage ?? 0), icon: Activity, accent: "text-[#0B6FA4] bg-sky-50" },
   ];
 
   return (

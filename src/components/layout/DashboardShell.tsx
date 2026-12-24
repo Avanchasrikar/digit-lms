@@ -11,13 +11,9 @@ import {
   Activity,
   Sparkles,
   ClipboardCheck,
-  Award,
-  Bug,
-  FileText,
   Menu,
   X,
   LogOut,
-  Search,
   KeyRound,
 } from "lucide-react";
 import type { Role } from "@prisma/client";
@@ -49,9 +45,6 @@ const NAV_BY_ROLE: Record<Role, NavItem[]> = {
     { label: "Dashboard", href: "/student", icon: LayoutDashboard },
     { label: "My Courses", href: "/student/courses", icon: BookOpen },
     { label: "Tests & Results", href: "/student/results", icon: ClipboardCheck },
-    { label: "AI Debug Round", href: "/student/debug", icon: Bug, phaseBadge: "P6" },
-    { label: "Resume Guidance", href: "/student/resume", icon: FileText, phaseBadge: "P6" },
-    { label: "Certificates", href: "/student/certificates", icon: Award, phaseBadge: "P6" },
   ],
 };
 
@@ -72,7 +65,6 @@ export function DashboardShell({
   const router = useRouter();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
-  const [searchText, setSearchText] = useState("");
 
   const items = NAV_BY_ROLE[user.role];
 
@@ -221,20 +213,6 @@ export function DashboardShell({
             <div className="shrink-0">
               <BrandLogo height={30} />
             </div>
-          </div>
-
-          <div className="hidden max-w-sm flex-1 md:block">
-            <label className="relative block">
-              <span className="sr-only">Search portal</span>
-              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <input
-                type="search"
-                value={searchText}
-                onChange={(e) => setSearchText(e.target.value)}
-                placeholder="Search courses, users, topics (active in Phase 2+)…"
-                className="w-full rounded-lg border border-slate-200 bg-[#F5F8FB] py-1.5 pr-3 pl-9 text-sm text-[#0F2740] placeholder:text-slate-400 focus:border-[#29ABE2] focus:bg-white focus:outline-none"
-              />
-            </label>
           </div>
 
           <div className="flex shrink-0 items-center gap-2.5">

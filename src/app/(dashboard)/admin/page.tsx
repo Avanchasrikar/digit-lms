@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { Users, BookOpen, GraduationCap, ShieldCheck, Activity } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { getSessionUser } from "@/lib/guards";
-import { Card, Badge } from "@/components/ui/Card";
+import { Card } from "@/components/ui/Card";
 
 export const dynamic = "force-dynamic";
 
@@ -54,7 +54,6 @@ export default async function AdminDashboardPage() {
             Live platform metrics pulled directly from PostgreSQL.
           </p>
         </div>
-        <Badge tone="orange">Phase 1 · Auth &amp; Roles Live</Badge>
       </div>
 
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -79,7 +78,7 @@ export default async function AdminDashboardPage() {
       </section>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
+        <Card className="lg:col-span-3">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-heading text-lg font-semibold text-[#0F2740]">
               Recent Activity Log
@@ -124,25 +123,6 @@ export default async function AdminDashboardPage() {
           )}
         </Card>
 
-        <Card>
-          <h2 className="font-heading text-lg font-semibold text-[#0F2740]">
-            Next Phases
-          </h2>
-          <ul className="mt-4 space-y-3 text-sm text-slate-600">
-            <li className="rounded-lg bg-[#F5F8FB] p-3">
-              <span className="font-semibold text-[#0F2740]">Phase 2:</span> User CRUD,
-              CSV bulk import with row errors, temp password reset, courses &amp; materials
-            </li>
-            <li className="rounded-lg bg-[#F5F8FB] p-3">
-              <span className="font-semibold text-[#0F2740]">Phase 3:</span> AI Question
-              Studio (Gemini 3.8 Flash + Groq fallback) &amp; approval workflow
-            </li>
-            <li className="rounded-lg bg-[#F5F8FB] p-3">
-              <span className="font-semibold text-[#0F2740]">Phase 4:</span> Timed MCQ
-              exam engine, server expiry grading &amp; result release
-            </li>
-          </ul>
-        </Card>
       </div>
     </div>
   );

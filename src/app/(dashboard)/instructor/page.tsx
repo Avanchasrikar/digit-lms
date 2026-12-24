@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { BookOpen, Users, FileQuestion, ClipboardCheck } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { getSessionUser } from "@/lib/guards";
-import { Card, Badge } from "@/components/ui/Card";
+import { Card } from "@/components/ui/Card";
 import { InstructorInsights } from "@/components/insights/InstructorInsights";
 
 export const dynamic = "force-dynamic";
@@ -50,7 +50,6 @@ export default async function InstructorDashboardPage({
             Instructor portal scoped strictly to your assigned courses.
           </p>
         </div>
-        <Badge tone="blue">Phase 1 · Own-Course Access Ready</Badge>
       </div>
 
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -86,7 +85,7 @@ export default async function InstructorDashboardPage({
         {courses.length === 0 ? (
           <p className="mt-4 rounded-lg border border-dashed border-slate-200 p-6 text-center text-sm text-slate-500">
             No courses have been assigned to your account yet. An administrator can assign
-            courses in Phase 2.
+            courses.
           </p>
         ) : (
           <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">

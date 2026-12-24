@@ -1,120 +1,129 @@
-# DIGIT innovations — LMS & AI Assessment Platform
+# DIGIT LMS — Student Learning and Performance Analytics Platform
 
-A secure, role-based Learning Management System and AI-assisted Assessment Platform built for **DIGIT innovations** with Next.js (App Router, TypeScript), PostgreSQL on Neon, Prisma ORM, Tailwind CSS, Gemini API (`gemini-3.8-flash`) with Groq fallback, and Vercel.
+**Name:** Srikar Avancha  
+**Roll number:** [ADD YOUR ROLL NUMBER]  
+**Live app:** https://digit-lms-sz6e.vercel.app  
+**Demo video:** [ADD LINK]
 
-> **Current status**: **Phase 1 Complete** (Foundation, Auth, Roles, Design System, Seed Data, First Deployment Prep). Phases 2–7 will be implemented sequentially after review.
+## Test logins
 
----
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@digitlms.demo | `Admin@Digit2026!` |
+| Instructor | instructor@digitlms.demo | `Teach@Digit2026!` |
+| Student | student@digitlms.demo | `Learn@Digit2026!` |
 
-## Languages & Technologies Used
+These are fictional demo accounts. The login page also has one-click demo buttons. No evaluator API key is needed.
 
-| Layer | Languages / Tools |
-| --- | --- |
-| **Application Language** | **TypeScript** (frontend React components + backend Node.js API routes & Edge middleware) |
-| **Frontend Markup & Styling** | **HTML5 (JSX/TSX)**, **CSS3**, **Tailwind CSS v4** (`Inter` & `Poppins` fonts) |
-| **Backend & Auth** | **Node.js**, Next.js App Router Route Handlers, **JWT** (`jose`, HS256 in `HttpOnly`, `Secure`, `SameSite=Lax` cookie), **bcrypt** (`bcryptjs`, cost 12), **Zod** validation |
-| **Database & Schema** | **SQL (PostgreSQL on Neon)** with **Prisma ORM** (`prisma/schema.prisma`) |
-| **AI Services (Phase 3+)** | `@google/genai` (**Gemini API**, default `gemini-3.8-flash`) with `groq-sdk` fallback (JSON structured output + Zod validation) |
-| **Storage (Phase 2+)** | Vercel Blob object storage adapter (never writes uploads to the Vercel filesystem) |
-| **Load Testing (Phase 7)** | **JavaScript** (`k6` script for login, start, save, submit) |
-| **Config & Tooling** | JSON, ESLint, `tsx`, Git, Vercel |
+## Technology
 
----
+Next.js (App Router, TypeScript) for the React frontend and Node.js backend, PostgreSQL on Neon with Prisma, Tailwind CSS, private Vercel Blob for PDFs, Google Gemini with Groq as fallback, hosted on Vercel (Singapore).
 
-## How to Use
+## Installation
 
-### 1. Prerequisites
-- **Node.js 20+** and **npm**
-- A **PostgreSQL** database on **Neon** (free tier works for dev/demo) — copy both the **pooled** connection string (`-pooler`) and the **direct** connection string.
+Requires Node.js 20 or later and a PostgreSQL database.
 
-### 2. Local Setup
 ```bash
-# Install dependencies
+git clone https://github.com/Avanchasrikar/digit-lms.git
+cd digit-lms
 npm install
-
-# Copy example environment file and add your real keys locally
-cp .env.example .env.local
-```
-
-Generate a strong `JWT_SECRET` locally:
-```bash
-node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
-```
-
-Update `.env.local` with:
-- `DATABASE_URL` (Neon pooled URL with `?sslmode=require&pgbouncer=true`)
-- `DIRECT_URL` (Neon direct URL with `?sslmode=require`)
-- `JWT_SECRET` (minimum 32 random characters)
-- `NEXT_PUBLIC_ENABLE_DEMO_LOGIN="true"` (set to `"false"` to hide quick demo buttons)
-
-### 3. Push Database Schema & Seed Demo Data
-The `npm run db:*` scripts and `prisma/seed.ts` automatically load `.env.local`:
-```bash
+cp .env.example .env.local    # then fill in the values
 npm run db:generate
 npm run db:push
 npm run db:seed
+npm run db:seed:demo
+npm run dev                   # http://localhost:3000
 ```
 
-### 4. Run the Application
-```bash
-npm run dev
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL`, `DIRECT_URL` | Pooled and direct PostgreSQL connections |
+| `JWT_SECRET`, `JWT_EXPIRES_IN` | Session signing and lifetime |
+| `NEXT_PUBLIC_ENABLE_DEMO_LOGIN` | Shows demo login buttons |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | Question generation |
+| `GROQ_API_KEY`, `GROQ_MODEL` | Fallback (`openai/gpt-oss-120b`) |
+| `BLOB_READ_WRITE_TOKEN` | PDF storage |
+| `CRON_SECRET` | Protects the grading cron job |
+
+Checks: `npm run typecheck`, `npm run lint`, `npm run test:unit`, `npm run build`.
+
+## Architecture
+
 ```
-Open [http://localhost:3000](http://localhost:3000). You will be redirected to `/login`.
-
-### 5. How to Use Each Portal (Phase 1)
-- **Login Screen**: Sign in with email & password (toggle password visibility with the eye icon), or click **Student**, **Instructor**, or **Admin** under *Quick Demo Access* when demo login is enabled.
-- **Admin Portal (`/admin`)**: View real PostgreSQL counts for active students, instructors, courses, enrolments, and the recent audit activity log.
-- **Instructor Portal (`/instructor`)**: View only the courses assigned to your account along with topic, student, question, and assessment counts.
-- **Student Portal (`/student`)**: View enrolled courses, topics, current IST streak, upcoming published tests, and the color+text mastery legend (`Needs Practice`, `Developing`, `Mastered`).
-- **Change Password (`/change-password`)**: Update your password anytime; users with a temporary reset password are automatically routed here until changed.
-
----
-
-## Seeded Test Logins (Fictional Demo Data)
-
-| Role | Email | Password |
-| --- | --- | --- |
-| **Admin** | `admin@digitlms.demo` | `Admin@Digit2026!` |
-| **Instructor** | `instructor@digitlms.demo` | `Teach@Digit2026!` |
-| **Instructor 2** | `priya.verma@digitlms.demo` | `Teach@Digit2026!` |
-| **Student** | `student@digitlms.demo` | `Learn@Digit2026!` |
-| **Student 2** | `ananya.rao@digitlms.demo` | `Learn@Digit2026!` |
-
-> Disable quick demo login buttons in real production by setting `NEXT_PUBLIC_ENABLE_DEMO_LOGIN=false` in Vercel environment variables.
-
----
-
-## Verification & Quality Scripts
-```bash
-npx prisma validate   # Validate database schema
-npm run typecheck     # TypeScript strict type checking
-npm run lint          # ESLint check
-npm run test:unit     # Unit tests (bcrypt, JWT, expiry, throttling, validation)
-npm run build         # Prisma generate + production Next.js build
+Browser (Admin | Instructor | Student)
+        |
+Next.js pages and API routes  -- role, ownership and enrolment checks
+        |                 |                    |
+  PostgreSQL (Prisma)   Vercel Blob (PDFs)   Gemini / Groq (server only)
 ```
 
----
+- `src/app/(dashboard)` – pages for each role
+- `src/app/api` – backend routes
+- `src/lib/guards.ts` – authorisation
+- `src/lib/exam.ts` – grading
+- `src/lib/analytics.ts` – topic-wise performance
+- `src/lib/ai` – AI calls and output validation
 
-## Architecture Overview
-- **`src/middleware.ts`**: Edge guard validating JWT signature/expiry, enforcing role-scoped URLs, and redirecting temporary-password users to `/change-password`.
-- **`src/lib/guards.ts`**: Server-side DB check verifying `isActive === true`, role, course ownership, and enrollment on every request.
-- **`src/lib/auth.ts`**: Password hashing (`bcryptjs`), HS256 JWT (`jose`), cookie flags (`HttpOnly`, `Secure`, `SameSite=Lax`), and DB-backed account lockout (5 failures → 15-minute lock).
-- **`prisma/schema.prisma`**: Full relational model prepared for all 7 phases (users, courses, topics, materials, questions, assessments, attempts, single-upsert answers, IST streaks, daily tasks, debug rounds, encrypted resume analyses, certificates, badges, audit logs).
+## Database design
 
----
+The full schema is in `prisma/schema.prisma`. The main relationships are:
 
-## First Deployment Checklist (Vercel `sin1` + Neon)
-1. Confirm `.env.local` is not tracked (`git status` and `git ls-files | grep .env` should show only `.env.example`).
-2. Create a **private** repository on GitHub and push `main`.
-3. Import the private repository into **Vercel**. Serverless functions are configured to deploy to Singapore (`sin1`) via `vercel.json`.
-4. Add environment variables from `.env.example` in Vercel Project Settings (`DATABASE_URL`, `DIRECT_URL`, `JWT_SECRET`, `NEXT_PUBLIC_ENABLE_DEMO_LOGIN`).
-5. Deploy and verify `GET /api/health` returns `{"status":"ok","database":"connected"}`.
+- A **course** has instructors, enrolled students, topics, materials, questions and assessments.
+- A **question** belongs to a topic and is DRAFT, APPROVED or REJECTED.
+- An **assessment** links to approved questions.
+- An **attempt** is unique per student and assessment, and stores answers, end time and score.
 
----
+## Business rules
 
-## Known Limitations (as of Phase 1)
-- Phases 2–7 UI routes (admin CRUD/CSV, materials upload, AI Question Studio, exam engine, analytics, unique features, and k6 load test) are scaffolded in the database schema and sidebar navigation badges (`P2`–`P6`) and will be implemented in subsequent approved phases.
-- Live database testing requires adding your Neon `DATABASE_URL` and `DIRECT_URL` in `.env.local`.
+| Rule | Implementation |
+|---|---|
+| Only enrolled courses | Server-side enrolment checks |
+| Timer survives refresh | End time stored in the database; late saves rejected |
+| No duplicate submissions | Unique constraint and a status check before grading |
+| Hidden answers | Not sent to students until results are released |
+| AI approval | AI questions start as drafts; only approved ones enter a test |
+| Real statistics | Calculated from attempt and answer records |
+| Below 50% | Topic is flagged and its course material recommended |
 
-## AI Usage Declaration
-This project was scaffolded and implemented with AI coding assistance (plan, schema, code generation, and unit tests). All generated code is reviewed and tested locally before phase sign-off.
+Unfinished attempts are graded when the test or results list is next opened, with a daily cron job as backup.
+
+## Requirement checklist
+
+- [x] Authentication and role-based access
+- [x] Admin management of students, instructors, courses and enrolments
+- [x] Learning material management (notes, video links, PDFs up to 4 MB)
+- [x] AI questions by topic, difficulty or material
+- [x] Instructor review, editing and approval
+- [x] Timed MCQ tests with duration and passing marks
+- [x] Automatic grading and result release
+- [x] Student, instructor and admin dashboards
+- [x] Topic-wise analysis and recommendations
+- [x] Search, filtering and CSV reports
+- [x] Responsive layout
+
+Extras: CSV user import, activity log, password reset, question shuffling, mark for review, source paragraph for material-based questions.
+
+## Security
+
+Passwords are hashed with bcrypt. Sessions use a signed JWT in an HttpOnly cookie. Repeated failed logins are throttled. PDFs are private and served only after an access check. Secrets are kept in environment variables.
+
+## Assumptions
+
+- Each question is worth one mark.
+- Each student gets one attempt per test.
+- Releasing results closes the test and submits any running attempts.
+- A question used in a test is locked against editing.
+
+## Known limitations
+
+- Not load tested. It has not been verified with 700 concurrent students.
+- Saved tests cannot be edited or deleted.
+- Unfinished answers are not graded at the exact expiry moment if nobody opens the app.
+- Daily tasks, streaks, AI debug round, resume guidance, certificates and attendance are not implemented.
+- AI generation depends on free-tier limits and may occasionally need a retry.
+- AI-generated questions can be wrong, so instructor review is required.
+- Unit tests do not cover the full exam flow.
+
+## AI usage declaration
+
+AI tools were used during development: Google Antigravity (Gemini) for planning and code generation, and Anthropic Claude for guidance, debugging, code generation (question studio, assessments, analytics) and drafting this README. The application uses Gemini and Groq at runtime to generate questions.

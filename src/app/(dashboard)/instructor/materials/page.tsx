@@ -334,7 +334,7 @@ export default function InstructorMaterialsPage() {
                       rows={6}
                       value={textContent}
                       onChange={(e) => setTextContent(e.target.value)}
-                      placeholder="Write structured study notes here (used by AI Question Studio in Phase 3)…"
+                      placeholder="Write structured study notes here…"
                       className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#29ABE2] focus:outline-none"
                     />
                   </div>

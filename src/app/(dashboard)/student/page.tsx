@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
-import { Flame, BookOpen, CalendarCheck, Target } from "lucide-react";
+import { BookOpen, CalendarCheck } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { getSessionUser } from "@/lib/guards";
-import { Card, Badge } from "@/components/ui/Card";
+import { Card } from "@/components/ui/Card";
 import { StudentInsights } from "@/components/insights/StudentInsights";
 
 export const dynamic = "force-dynamic";
@@ -11,7 +11,7 @@ export default async function StudentDashboardPage() {
   const user = await getSessionUser();
   if (!user || user.role !== "STUDENT") redirect("/login");
 
-  const [enrollments, streak, upcomingAssessments, todayTasksCount] =
+  const [enrollments, upcomingAssessments] =
     await Promise.all([
       prisma.enrollment.findMany({
         where: { studentId: user.id },
@@ -23,8 +23,7 @@ export default async function StudentDashboardPage() {
           },
         },
       }),
-      prisma.userStreak.findUnique({ where: { userId: user.id } }),
-      prisma.assessment.findMany({
+            prisma.assessment.findMany({
         where: {
           isPublished: true,
           closesAt: { gte: new Date() },
@@ -34,7 +33,6 @@ export default async function StudentDashboardPage() {
         orderBy: { opensAt: "asc" },
         take: 4,
       }),
-      prisma.dailyTask.count({ where: { userId: user.id } }),
     ]);
 
   return (
@@ -48,26 +46,10 @@ export default async function StudentDashboardPage() {
             Track your enrolled courses, upcoming tests, and mastery progress.
           </p>
         </div>
-        <Badge tone="orange">Phase 1 · Live Student Portal</Badge>
       </div>
 
       {/* Top metric row */}
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Card interactive className="flex items-center justify-between">
-          <div>
-            <p className="text-xs font-medium text-slate-500 uppercase tracking-wide">
-              Current Streak (IST)
-            </p>
-            <p className="mt-1.5 font-heading text-3xl font-bold text-[#0F2740]">
-              {streak?.currentStreak ?? 0}{" "}
-              <span className="text-sm font-normal text-slate-500">days</span>
-            </p>
-          </div>
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-[#F7941D]">
-            <Flame className="h-5 w-5" />
-          </div>
-        </Card>
-
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Card interactive className="flex items-center justify-between">
           <div>
             <p className="text-xs font-medium text-slate-500 uppercase tracking-wide">
@@ -96,19 +78,6 @@ export default async function StudentDashboardPage() {
           </div>
         </Card>
 
-        <Card interactive className="flex items-center justify-between">
-          <div>
-            <p className="text-xs font-medium text-slate-500 uppercase tracking-wide">
-              Daily Tasks Logged
-            </p>
-            <p className="mt-1.5 font-heading text-3xl font-bold text-[#0F2740]">
-              {todayTasksCount}
-            </p>
-          </div>
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
-            <Target className="h-5 w-5" />
-          </div>
-        </Card>
       </section>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -147,9 +116,6 @@ export default async function StudentDashboardPage() {
           <h2 className="font-heading text-lg font-semibold text-[#0F2740]">
             Mastery Legend
           </h2>
-          <p className="mt-1 text-xs text-slate-500">
-            Populated from real graded attempts starting Phase 4–6.
-          </p>
           <div className="mt-4 space-y-2.5">
             <div className="flex items-center justify-between rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
               <span>Below 50%</span>

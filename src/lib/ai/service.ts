@@ -37,7 +37,7 @@ export interface AiJsonResult<T> {
 }
 
 const DEFAULT_GEMINI_MODEL = "gemini-3.8-flash";
-const DEFAULT_GROQ_MODEL = "llama-3.3-70b-versatile";
+const DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b";
 const REQUEST_TIMEOUT_MS = 15_000;
 
 /**
@@ -62,7 +62,7 @@ export function getAiConfigStatus() {
   };
 }
 
-function classifyProviderError(err: unknown): AiServiceError {
+function classifyProviderError(err: unknown): AiServiceError { console.warn("[ai] provider error:", err instanceof Error ? err.message : err);
   const msg = err instanceof Error ? err.message : String(err);
   const status = (err as { status?: number; code?: number })?.status;
 

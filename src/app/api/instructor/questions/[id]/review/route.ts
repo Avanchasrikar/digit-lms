@@ -23,6 +23,10 @@ export async function POST(
     return NextResponse.json({ error: "Access denied." }, { status: 403 });
   }
 
+  if (await prisma.assessmentQuestion.count({ where: { questionId: id } })) {
+    return NextResponse.json({ error: "This question is used in a test and is locked." }, { status: 409 });
+  }
+
   const body = await request.json().catch(() => null);
   const parsed = reviewQuestionSchema.safeParse(body);
   if (!parsed.success) {

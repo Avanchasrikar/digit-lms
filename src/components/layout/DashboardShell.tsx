@@ -10,7 +10,6 @@ import {
   FileSpreadsheet,
   Activity,
   Sparkles,
-  FileQuestion,
   ClipboardCheck,
   Award,
   Bug,
@@ -43,8 +42,7 @@ const NAV_BY_ROLE: Record<Role, NavItem[]> = {
   INSTRUCTOR: [
     { label: "Overview", href: "/instructor", icon: LayoutDashboard },
     { label: "Materials", href: "/instructor/materials", icon: BookOpen },
-    { label: "AI Question Studio", href: "/instructor/ai-studio", icon: Sparkles, phaseBadge: "P3" },
-    { label: "Question Bank", href: "/instructor/questions", icon: FileQuestion, phaseBadge: "P3" },
+    { label: "AI Question Studio", href: "/instructor/ai-studio", icon: Sparkles },
     { label: "Assessments", href: "/instructor/assessments", icon: ClipboardCheck, phaseBadge: "P4" },
   ],
   STUDENT: [

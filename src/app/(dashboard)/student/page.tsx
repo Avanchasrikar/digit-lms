@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import { getSessionUser } from "@/lib/guards";
 import { Card } from "@/components/ui/Card";
 import { StudentInsights } from "@/components/insights/StudentInsights";
+import { DailyTasks } from "@/components/tasks/DailyTasks";
 
 export const dynamic = "force-dynamic";
 
@@ -150,6 +151,7 @@ export default async function StudentDashboardPage() {
           </div>
         </Card>
       </div>
+      <DailyTasks />
       <StudentInsights studentId={user.id} />
     </div>
   );

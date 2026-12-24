@@ -101,7 +101,7 @@ Unfinished attempts are graded when the test or results list is next opened, wit
 - [x] Search, filtering and CSV reports
 - [x] Responsive layout
 
-Extras: CSV user import, activity log, password reset, question shuffling, mark for review, source paragraph for material-based questions.
+Extras: daily tasks and IST streaks (reading tasks are self-reported), CSV user import, activity log, password reset, question shuffling, mark for review, source paragraph for material-based questions.
 
 ## Security
 
@@ -119,7 +119,7 @@ Passwords are hashed with bcrypt. Sessions use a signed JWT in an HttpOnly cooki
 - Not load tested. It has not been verified with 700 concurrent students.
 - Saved tests cannot be edited or deleted.
 - Unfinished answers are not graded at the exact expiry moment if nobody opens the app.
-- Daily tasks, streaks, AI debug round, resume guidance, certificates and attendance are not implemented.
+- AI debug round, resume guidance, certificates and attendance are not implemented.
 - AI generation depends on free-tier limits and may occasionally need a retry.
 - AI-generated questions can be wrong, so instructor review is required.
 - Unit tests do not cover the full exam flow.

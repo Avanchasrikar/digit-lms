@@ -38,7 +38,7 @@ export interface AiJsonResult<T> {
 
 const DEFAULT_GEMINI_MODEL = "gemini-3.8-flash";
 const DEFAULT_GROQ_MODEL = "llama-3.3-70b-versatile";
-const REQUEST_TIMEOUT_MS = 40_000;
+const REQUEST_TIMEOUT_MS = 15_000;
 
 /**
  * Ignores blank values and untouched .env.example placeholder strings.
@@ -119,7 +119,7 @@ async function withTimeout<T>(promise: Promise<T>, ms = REQUEST_TIMEOUT_MS): Pro
 
 async function retryTransient<T>(
   fn: () => Promise<T>,
-  retries = 2
+  retries = 0
 ): Promise<T> {
   let lastErr: unknown;
   for (let attempt = 0; attempt <= retries; attempt++) {

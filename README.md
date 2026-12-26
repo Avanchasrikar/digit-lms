@@ -3,7 +3,7 @@
 **Name:** Srikar Avancha  
 **Roll number:** 2311CS010004  
 **Live app:** https://digit-lms-sz6e.vercel.app  
-**Demo video:** [ADD LINK]
+**Demo video:** https://drive.google.com/file/d/1_JeHBVd-ykvaMwzHzoiVZ6DeBBrZFsCg/view?usp=sharing
 
 ## Test logins
 
